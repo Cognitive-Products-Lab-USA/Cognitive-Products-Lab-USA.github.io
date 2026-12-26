@@ -37,7 +37,7 @@
   .badge { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 14px; padding: 12px 20px; font-weight: 600; text-decoration: none; }
   .badge small { display: block; font-weight: 400; font-size: 12px; opacity: .75; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 15px; color: #d6efec; }
-  .phone { justify-self: center; width: min(300px, 80vw); border-radius: 38px; background: var(--ink); padding: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); margin-bottom: -60px; }
+  .phone { justify-self: center; width: min(300px, 80vw); border-radius: 38px; background: var(--ink); padding: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); margin-bottom: 56px; }
   .phone img { width: 100%; display: block; border-radius: 28px; }
 
   /* sections */
@@ -46,8 +46,9 @@
   h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; }
   .lead { color: var(--muted); max-width: 60ch; margin: 14px 0 0; }
   .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
-  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  .feature .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--cream); display: grid; place-items: center; font-size: 22px; margin-bottom: 12px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; }
+  .feature .shot { margin-top: auto; padding-top: 18px; width: 78%; align-self: center; }
+  .feature .shot img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 6px solid var(--ink); background: var(--ink); }
   .feature h3 { font-size: 20px; margin-bottom: 6px; }
   .feature p { margin: 0; color: var(--muted); font-size: 16px; }
 
@@ -62,12 +63,18 @@
   .level h3 { font-size: 22px; margin: 8px 0; }
   .level ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
 
-  .price { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+  .price { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
   .plan { border-radius: 20px; padding: 26px; border: 1px solid var(--line); background: var(--card); }
   .plan.paid { background: var(--ink); color: #fff; border-color: var(--ink); }
   .plan .amt { font-family: var(--display); font-size: 40px; font-weight: 800; margin: 6px 0; }
   .plan p { margin: 0; color: var(--muted); }
   .plan.paid p { color: #c9d3da; }
+  .plan .intro { display: inline-block; margin-top: 10px; background: var(--mango, #f2b631); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; }
+  .support { margin-top: 22px; padding: 18px 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--mango); }
+  .support p { margin: 0; color: var(--text); }
+  .support a { color: var(--teal); font-weight: 700; }
+  .plan.soon { border-style: dashed; background: transparent; }
+  .plan.soon .amt { font-size: 28px; color: var(--muted); }
 
   .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
   .faq summary { font-weight: 600; cursor: pointer; }
@@ -98,7 +105,7 @@
         <span class="badge" aria-label="In closed testing, coming soon to Google Play">▶ <span>In closed testing<small>coming soon to Google Play</small></span></span>
         <div class="facts"><span>✓ Free to start</span><span>✓ Works offline</span><span>✓ No account, no ads</span></div>
       </div>
-      <div class="phone"><img src="img/word.webp" alt="A Klaro lesson teaching the word buntag, morning, with a picture of a sunrise"></div>
+      <div class="phone"><img src="img/g-today.webp" alt="The Today screen: the next lesson, Greeting the Neighbor, with its photo and the daily goal"></div>
     </div>
   </div>
 </header>
@@ -109,24 +116,17 @@
     <h2>Built to make Bisaya stick</h2>
     <p class="lead">Bisaya (Cebuano) is spoken across Cebu, Bohol and much of Mindanao. Klaro teaches it the way people actually use it, with words you hear, see and practise in real situations.</p>
     <div class="features">
-      <div class="feature"><div class="ico">🔊</div><h3>Audio for everything</h3><p>Every taught word and sentence has audio, so you always know how it sounds.</p></div>
-      <div class="feature"><div class="ico">🖼️</div><h3>Pictures that stick</h3><p>Many words come with a picture when it makes sense, and all have an example you’d actually use. Tap Breakdown to see what each word in it means.</p></div>
-      <div class="feature"><div class="ico">💬</div><h3>Real dialogues</h3><p>Short conversations show how people greet, shop, ask and chat.</p></div>
-      <div class="feature"><div class="ico">↻</div><h3>Smart daily review</h3><p>Each word, phrase and sentence is one card that levels up as you learn it, and comes back just before you’d forget it. After a right answer, tap − or + to say how sure you were, and tricky ones come back sooner.</p></div>
-      <div class="feature"><div class="ico">📍</div><h3>Regional differences</h3><p>Attempts to highlight regional differences between Cebu, Bohol and Mindanao.</p></div>
-      <div class="feature"><div class="ico">🎙️</div><h3>Say it out loud</h3><p>Speak each line and see how close every word was. Near misses and other natural ways to say it count too. Scoring runs on your phone, not in the cloud.</p></div>
-      <div class="feature"><div class="ico">🧩</div><h3>Many ways to practise</h3><p>Build sentences, match pairs, fill gaps and pick what you hear, so practice never feels the same.</p></div>
-      <div class="feature"><div class="ico">🛒</div><h3>Story visits</h3><p>Shop at a sari-sari store or a stall at the merkado and pick what to say. Every line is spoken, the tindera’s and yours, and new items and lines open as you learn.</p></div>
-      <div class="feature"><div class="ico">🔒</div><h3>Private by design</h3><p>Works offline, with no account, ads or tracking. Your progress stays on your phone.</p></div>
+      <div class="feature"><h3>Audio for everything</h3><p>Every taught word and sentence has audio, so you always know how it sounds.</p><div class="shot"><img src="img/f-audio.webp" alt="The word kape, coffee, with audio for the word and its example sentence, and the Breakdown open" loading="lazy"></div></div>
+      <div class="feature"><h3>Pictures that stick</h3><p>Many words come with a picture when it makes sense, and all have an example you’d actually use. Tap Breakdown to see what each word in it means.</p><div class="shot"><img src="img/f-pictures.webp" alt="The word saging, banana, with its picture and an example sentence" loading="lazy"></div></div>
+      <div class="feature"><h3>Real dialogues</h3><p>Short conversations show how people greet, shop, ask and chat.</p><div class="shot"><img src="img/f-dialogue.webp" alt="A dialogue about buying water, each line with audio" loading="lazy"></div></div>
+      <div class="feature"><h3>Smart daily review</h3><p>Each word, phrase and sentence is one card that levels up as you learn it, and comes back just before you’d forget it. After a right answer, tap − or + to say how sure you were, and tricky ones come back sooner.</p><div class="shot"><img src="img/f-review.webp" alt="The Practice screen with 24 cards due, Match and the Tindahan shops" loading="lazy"></div></div>
+      <div class="feature"><h3>Regional differences</h3><p>Attempts to highlight regional differences between Cebu, Bohol and Mindanao.</p><div class="shot"><img src="img/f-region.webp" alt="The word huwat, wait, with a note that Mindanao says hulat" loading="lazy"></div></div>
+      <div class="feature"><h3>Say it out loud</h3><p>Speak each line and see how close every word was. Near misses and other natural ways to say it count too. Scoring runs on your phone, not in the cloud.</p><div class="shot"><img src="img/f-sayit.webp" alt="Say it: the Bisaya line with its audio, a sounds-like guide and a Tap and say it button" loading="lazy"></div></div>
+      <div class="feature"><h3>Many ways to practise</h3><p>Build sentences, match pairs, fill gaps and pick what you hear, so practice never feels the same.</p><div class="shot"><img src="img/build.webp" alt="Building a sentence in Bisaya" loading="lazy"></div></div>
+      <div class="feature"><h3>Story visits</h3><p>Shop at a sari-sari store or a stall at the merkado and pick what to say. Every line is spoken, the tindera’s and yours, and new items and lines open as you learn.</p><div class="shot"><img src="img/f-shop.webp" alt="The sari-sari store visit, with a shopping list, peso notes and lines to choose" loading="lazy"></div></div>
+      <div class="feature"><h3>Private by design</h3><p>Works offline, with no account, ads or tracking. Your progress stays on your phone.</p><div class="shot"><img src="img/f-private.webp" alt="The Me screen: your stats, and a note that everything works offline" loading="lazy"></div></div>
     </div>
 
-    <div class="gallery" aria-label="Screens from the app">
-      <figure><img src="img/today.webp" alt="Today screen with daily goal and streak" loading="lazy"><figcaption>A small daily goal</figcaption></figure>
-      <figure><img src="img/word.webp" alt="New word with picture and audio" loading="lazy"><figcaption>New words with pictures</figcaption></figure>
-      <figure><img src="img/dialogue.webp" alt="A dialogue between Mark and Maria" loading="lazy"><figcaption>Real conversations</figcaption></figure>
-      <figure><img src="img/build.webp" alt="Building a sentence in Bisaya" loading="lazy"><figcaption>Build your own sentences</figcaption></figure>
-      <figure><img src="img/course.webp" alt="The course from A1 to B1" loading="lazy"><figcaption>A clear path, A1 to B1</figcaption></figure>
-    </div>
   </section>
 
   <section class="wrap">
@@ -141,11 +141,13 @@
 
   <section class="wrap">
     <div class="eyebrow">Pricing</div>
-    <h2>Free to start. Pay once, no subscription.</h2>
+    <h2>Free to start. Buy each level pack once, no subscription.</h2>
     <div class="price">
       <div class="plan"><h3>Beginner (A1)</h3><div class="amt">Free</div><p>8 units and 71 lessons, with audio, pictures, dialogues and daily review.</p></div>
-      <div class="plan paid"><h3>Elementary &amp; Intermediate (A2–B1)</h3><div class="amt">$9.99</div><p>20 more units and 121 lessons. A one-time purchase through Google Play, with no subscription.</p></div>
+      <div class="plan paid"><h3>Elementary &amp; Intermediate (A2–B1)</h3><div class="intro">Introductory price</div><div class="amt">$9.99</div><p>20 more units and 121 lessons. A one-time purchase through Google Play that unlocks these levels for good.</p></div>
+      <div class="plan soon"><h3>Upper Intermediate &amp; Advanced (B2–C1)</h3><div class="amt">Coming later</div><p>A separate level pack, sold on its own when it's ready. It isn't part of the A2–B1 purchase.</p></div>
     </div>
+    <div class="support"><p>Klaro is made by an independent developer, and I'm keeping costs low so the app can stay affordable. If you'd like to help more, you're very welcome to <a href="https://ko-fi.com/cognitiveproductslab" target="_blank" rel="noopener">send a donation on Ko-fi</a>. Got ideas you'd love to see in the app? A donation goes a long way toward getting them built.</p></div>
   </section>
 
   <section class="wrap faq">
@@ -154,7 +156,7 @@
     <details><summary>Is Bisaya the same as Cebuano?</summary><p>Yes. Bisaya is what most speakers call it, and Cebuano is its formal name. Klaro teaches the everyday spoken language.</p></details>
     <details><summary>Do I need an internet connection?</summary><p>No. The free lessons, pictures and audio are inside the app. If you buy A2–B1, those levels download once from Google Play, and then everything works offline.</p></details>
     <details><summary>Do I need an account?</summary><p>No. There’s no sign-up. Your progress stays on your phone, and you can make a backup file whenever you like.</p></details>
-    <details><summary>Is it on iPhone?</summary><p>Not yet. Klaro is coming to Android first.</p></details>
+    <details><summary>Is it on iPhone?</summary><p>Not yet. Klaro is coming to Android first, but if there’s enough interest I’ll bring it to iPhone. Email <a href="mailto:cognitiveproductslab@gmail.com?subject=Interested%20for%20iPhone">cognitiveproductslab@gmail.com</a> with the subject “Interested for iPhone” to let me know. Apple’s App Store charges an annual fee, and as an independent developer I’m keeping costs low for now.</p></details>
     <details><summary>How do I get help or send feedback?</summary><p>Tap the flag in the app (you can attach your last speaking take if scoring seemed off), or email <a href="mailto:cognitiveproductslab@gmail.com">cognitiveproductslab@gmail.com</a>.</p></details>
   </section>
 </main>
